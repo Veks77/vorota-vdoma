@@ -67,6 +67,27 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "VOROTA",
+  description:
+    "Виготовлення, монтаж і сервіс автоматичних воріт, ролет, шлагбаумів та огорож у Кременчуці й області.",
+  telephone: "+380990183732",
+  email: "tv1209129@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Кременчук",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
+};
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -103,6 +124,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="uk">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
       </head>
       <body>
         {children}
