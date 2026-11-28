@@ -4,13 +4,14 @@ import heroImg from "@/assets/hero-gates.jpg";
 import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
+import project4 from "@/assets/project-4.jpg";
 
 const works = [
   { src: project1, alt: "Встановлені автоматичні ворота" },
   { src: project2, alt: "Готовий проект воріт" },
   { src: project3, alt: "Металева огорожа після монтажу" },
   { src: afterImg, alt: "Фасад після встановлення воріт" },
-  { src: beforeImg, alt: "Об'єкт до монтажу" },
+  { src: project4, alt: "Откатні автоматичні ворота з хвірткою" },
   { src: heroImg, alt: "Автоматичні ворота біля будинку" },
 ];
 
