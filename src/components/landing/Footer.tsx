@@ -10,7 +10,7 @@ export function Footer() {
             <a href="#" className="inline-flex items-center mb-5">
               <img
                 src={logo}
-                alt="VOROTA"
+                alt="VOROTA — автоматичні ворота та ролети"
                 className="h-12 w-auto max-w-[150px] rounded-lg object-contain"
               />
             </a>
@@ -39,8 +39,8 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-sm uppercase tracking-widest text-white/50">Контакти</h4>
             <ul className="space-y-3 text-sm text-white/75">
-              <li className="flex items-center gap-2"><Phone className="size-4 text-ember" /> +380 99 018 37 32</li>
-              <li className="flex items-center gap-2"><Mail className="size-4 text-ember" /> tv1209129@gmail.com</li>
+              <li><a href="tel:+380990183732" className="flex items-center gap-2 hover:text-ember transition"><Phone className="size-4 text-ember" /> +380 99 018 37 32</a></li>
+              <li><a href="mailto:tv1209129@gmail.com" className="flex items-center gap-2 hover:text-ember transition"><Mail className="size-4 text-ember" /> tv1209129@gmail.com</a></li>
               <li className="flex items-center gap-2"><MapPin className="size-4 text-ember" /> м. Кременчук</li>
               <li className="flex items-center gap-2"><Clock className="size-4 text-ember" /> Пн–Пт: 09:00 – 19:00</li>
             </ul>

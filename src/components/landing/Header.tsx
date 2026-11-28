@@ -30,7 +30,7 @@ export function Header() {
         <a href="#" className="flex items-center group">
           <img
             src={logo}
-            alt="VOROTA"
+            alt="VOROTA — автоматичні ворота та ролети"
             className="h-12 sm:h-14 w-auto max-w-[150px] rounded-lg object-contain transition group-hover:scale-105"
           />
         </a>
