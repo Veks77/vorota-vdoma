@@ -36,33 +36,35 @@ export function BeforeAfter() {
           onMouseDown={(e) => move(e.clientX)}
           onTouchMove={(e) => move(e.touches[0].clientX)}
         >
-          <img src={afterImg} alt="Після встановлення" width={800} height={600} loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <img
+            src={afterImg}
+            alt="Після встановлення"
+            width={1280}
+            height={720}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover pointer-events-none"
+          />
+          <img
+            src={beforeImg}
+            alt="До встановлення"
+            width={1280}
+            height={720}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover pointer-events-none"
+            style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+          />
           <div
-            className="absolute inset-y-0 left-0 overflow-hidden"
-            style={{ width: `${pos}%` }}
-          >
-            <img
-              src={beforeImg}
-              alt="До встановлення"
-              width={800}
-              height={600}
-              loading="lazy"
-              className="absolute inset-0 h-full w-screen max-w-none object-cover"
-              style={{ width: ref.current?.offsetWidth ?? "100%" }}
-            />
-          </div>
-          <div
-            className="absolute inset-y-0 w-1 bg-ember"
+            className="absolute inset-y-0 w-1 bg-ember pointer-events-none"
             style={{ left: `${pos}%` }}
           >
             <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 size-12 rounded-full gradient-ember grid place-items-center shadow-ember">
               <MoveHorizontal className="size-5 text-graphite" />
             </div>
           </div>
-          <span className="absolute top-4 left-4 bg-graphite/80 text-white text-xs px-3 py-1.5 rounded-full uppercase tracking-widest">
+          <span className="absolute top-4 left-4 bg-graphite/80 text-white text-xs px-3 py-1.5 rounded-full uppercase tracking-widest pointer-events-none">
             До
           </span>
-          <span className="absolute top-4 right-4 bg-ember text-graphite text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-widest">
+          <span className="absolute top-4 right-4 bg-ember text-graphite text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-widest pointer-events-none">
             Після
           </span>
         </div>
