@@ -115,6 +115,9 @@ export function ContactForm() {
                   <label className="text-sm font-medium block mb-2">Ім’я</label>
                   <input
                     type="text"
+                    name="name"
+                    autoComplete="name"
+                    required
                     value={state.name}
                     onChange={(e) => setState({ ...state, name: e.target.value })}
                     maxLength={80}
@@ -127,6 +130,10 @@ export function ContactForm() {
                   <label className="text-sm font-medium block mb-2">Телефон</label>
                   <input
                     type="tel"
+                    name="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    required
                     value={state.phone}
                     onChange={(e) => setState({ ...state, phone: e.target.value })}
                     maxLength={20}
@@ -161,7 +168,7 @@ export function ContactForm() {
                     Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground text-center">
+                <p className="text-xs text-muted-foreground text-center" aria-live="polite">
                   Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних.
                 </p>
               </form>
