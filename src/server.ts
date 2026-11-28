@@ -18,6 +18,45 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
+function escapeXml(value: string): string {
+  return value.replace(/[<>&'"]/g, (character) => ({
+    "<": "&lt;",
+    ">": "&gt;",
+    "&": "&amp;",
+    "'": "&apos;",
+    '"': "&quot;",
+  })[character] ?? character);
+}
+
+function robotsResponse(request: Request): Response {
+  const origin = new URL(request.url).origin;
+  return new Response(`User-agent: *
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml
+`, {
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "public, max-age=3600",
+    },
+  });
+}
+
+function sitemapResponse(request: Request): Response {
+  const origin = escapeXml(new URL(request.url).origin);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${origin}/</loc>
+  </url>
+</urlset>`, {
+    headers: {
+      "content-type": "application/xml; charset=utf-8",
+      "cache-control": "public, max-age=3600",
+    },
+  });
+}
+
 function brandedErrorResponse(): Response {
   return new Response(renderErrorPage(), {
     status: 500,
@@ -68,6 +107,10 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const { pathname } = new URL(request.url);
+    if (request.method === "GET" && pathname === "/robots.txt") return robotsResponse(request);
+    if (request.method === "GET" && pathname === "/sitemap.xml") return sitemapResponse(request);
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
