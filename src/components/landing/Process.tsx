@@ -2,8 +2,8 @@ import { PhoneCall, MapPin, Calculator, Wrench, ShieldCheck } from "lucide-react
 
 const steps = [
   { icon: PhoneCall, title: "Заявка", desc: "Залишаєте телефон — передзвонюємо за 15 хвилин." },
-  { icon: MapPin, title: "Виїзд спеціаліста", desc: "Безкоштовний замір та консультація на об’єкті." },
-  { icon: Calculator, title: "Прорахунок", desc: "Прозорий кошторис і 3D-візуалізація рішення." },
+  { icon: MapPin, title: "Виїзд спеціаліста", desc: "При необхідності виїзд та консультація на об'єкті." },
+  { icon: Calculator, title: "Прорахунок", desc: "Прозорий кошторис." },
   { icon: Wrench, title: "Монтаж", desc: "Встановлення за 1–2 дні власною бригадою." },
   { icon: ShieldCheck, title: "Гарантія", desc: "Договір, сервісне обслуговування та гарантія від 1 року." },
 ];
