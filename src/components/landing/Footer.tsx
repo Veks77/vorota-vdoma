@@ -47,7 +47,15 @@ export function Footer() {
             <div className="flex gap-3 mt-5">
               <a href="#" aria-label="Instagram" className="size-10 rounded-lg bg-white/5 hover:bg-ember hover:text-graphite grid place-items-center transition"><Instagram className="size-4" /></a>
               <a href="#" aria-label="Telegram" className="size-10 rounded-lg bg-white/5 hover:bg-ember hover:text-graphite grid place-items-center transition"><Send className="size-4" /></a>
-              <a href="#" aria-label="Facebook" className="size-10 rounded-lg bg-white/5 hover:bg-ember hover:text-graphite grid place-items-center transition"><Facebook className="size-4" /></a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61596698235262"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="size-10 rounded-lg bg-white/5 hover:bg-ember hover:text-graphite grid place-items-center transition"
+              >
+                <Facebook className="size-4" />
+              </a>
             </div>
           </div>
 

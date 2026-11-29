@@ -1,18 +1,23 @@
-import beforeImg from "@/assets/before.jpg";
 import afterImg from "@/assets/after.jpg";
-import heroImg from "@/assets/hero-gates.jpg";
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+import work1 from "@/assets/work-1.jpg";
+import work2 from "@/assets/work-2.jpg";
+import work3 from "@/assets/work-3.jpg";
+import work5 from "@/assets/work-5.jpg";
+import work6 from "@/assets/work-6.jpg";
+import work7 from "@/assets/work-7.jpg";
+import work8 from "@/assets/work-8.jpg";
+import work9 from "@/assets/work-9.jpg";
 
 const works = [
-  { src: project1, alt: "Встановлені автоматичні ворота" },
-  { src: project2, alt: "Готовий проект воріт" },
-  { src: project3, alt: "Металева огорожа після монтажу" },
-  { src: afterImg, alt: "Фасад після встановлення воріт" },
-  { src: project4, alt: "Секційні гаражні ворота (Золотий дуб)" },
-  { src: heroImg, alt: "Автоматичні ворота біля будинку" },
+  { src: work1, alt: "Встановлені автоматичні ворота — об'єкт 1" },
+  { src: work2, alt: "Готовий проект воріт — об'єкт 2" },
+  { src: work3, alt: "Металева огорожа та ворота — об'єкт 3" },
+  { src: afterImg, alt: "Фасад після встановлення воріт — об'єкт 4" },
+  { src: work5, alt: "Автоматичні ворота з хвірткою — об'єкт 5" },
+  { src: work6, alt: "Секційні ворота — об'єкт 6" },
+  { src: work7, alt: "Захисні ролети та конструкції — об'єкт 7" },
+  { src: work8, alt: "В'їзні ворота під ключ — об'єкт 8" },
+  { src: work9, alt: "Монтаж автоматики — об'єкт 9" },
 ];
 
 export function Works() {

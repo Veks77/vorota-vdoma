@@ -37,16 +37,16 @@ export function BeforeAfter() {
           onTouchMove={(e) => move(e.touches[0].clientX)}
         >
           <img
-            src={afterImg}
-            alt="Після встановлення"
+            src={beforeImg}
+            alt="До встановлення"
             width={1280}
             height={720}
             loading="lazy"
             className="absolute inset-0 size-full object-cover pointer-events-none"
           />
           <img
-            src={beforeImg}
-            alt="До встановлення"
+            src={afterImg}
+            alt="Після встановлення"
             width={1280}
             height={720}
             loading="lazy"
@@ -61,11 +61,11 @@ export function BeforeAfter() {
               <MoveHorizontal className="size-5 text-graphite" />
             </div>
           </div>
-          <span className="absolute top-4 left-4 bg-graphite/80 text-white text-xs px-3 py-1.5 rounded-full uppercase tracking-widest pointer-events-none">
-            До
-          </span>
-          <span className="absolute top-4 right-4 bg-ember text-graphite text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-widest pointer-events-none">
+          <span className="absolute top-4 left-4 bg-ember text-graphite text-xs font-semibold px-3 py-1.5 rounded-full uppercase tracking-widest pointer-events-none">
             Після
+          </span>
+          <span className="absolute top-4 right-4 bg-graphite/80 text-white text-xs px-3 py-1.5 rounded-full uppercase tracking-widest pointer-events-none">
+            До
           </span>
         </div>
       </div>
