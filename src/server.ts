@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { handleCrmApi, type CrmEnv } from "./lib/crm-api";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -111,6 +112,11 @@ export default {
     const { pathname } = new URL(request.url);
     if (request.method === "GET" && pathname === "/robots.txt") return robotsResponse(request);
     if (request.method === "GET" && pathname === "/sitemap.xml") return sitemapResponse(request);
+
+    if (pathname.startsWith("/api/")) {
+      const apiResponse = await handleCrmApi(request, (env ?? {}) as CrmEnv);
+      if (apiResponse) return apiResponse;
+    }
 
     try {
       const handler = await getServerEntry();

@@ -26,7 +26,7 @@ const locationOptions = [
   "Інша область України",
 ];
 
-const formspreeEndpoint = "https://formspree.io/f/xykvpgow";
+const leadsEndpoint = "/api/leads";
 
 export function ContactForm() {
   const [state, setState] = useState({ name: "", phone: "", interest: options[0], location: locationOptions[0] });
@@ -46,7 +46,7 @@ export function ContactForm() {
     setStatus("loading");
 
     try {
-      const response = await fetch(formspreeEndpoint, {
+      const response = await fetch(leadsEndpoint, {
         method: "POST",
         headers: {
           Accept: "application/json",
