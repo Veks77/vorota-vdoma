@@ -6,6 +6,7 @@ const schema = z.object({
   name: z.string().trim().min(2, "Вкажіть ім'я").max(80),
   phone: z.string().trim().min(7, "Невірний номер").max(20).regex(/^[+\d\s()-]+$/, "Лише цифри"),
   interest: z.string().trim().max(200).optional(),
+  location: z.string().trim().max(100).optional(),
 });
 
 const options = [
@@ -19,10 +20,16 @@ const options = [
   "Інше",
 ];
 
+const locationOptions = [
+  "м. Кременчук",
+  "Полтавська область",
+  "Інша область України",
+];
+
 const formspreeEndpoint = "https://formspree.io/f/xykvpgow";
 
 export function ContactForm() {
-  const [state, setState] = useState({ name: "", phone: "", interest: options[0] });
+  const [state, setState] = useState({ name: "", phone: "", interest: options[0], location: locationOptions[0] });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -49,6 +56,7 @@ export function ContactForm() {
           name: r.data.name,
           phone: r.data.phone,
           interest: r.data.interest || "Не вказано",
+          location: r.data.location || "Не вказано",
           subject: "Нова заявка з сайту VOROTA",
         }),
       });
@@ -56,7 +64,7 @@ export function ContactForm() {
       if (!response.ok) throw new Error("Formspree request failed");
 
       setStatus("success");
-      setState({ name: "", phone: "", interest: options[0] });
+      setState({ name: "", phone: "", interest: options[0], location: locationOptions[0] });
     } catch {
       setStatus("error");
     }
@@ -150,6 +158,16 @@ export function ContactForm() {
                     className="w-full h-12 px-4 rounded-xl bg-secondary border border-border focus:border-ember outline-none transition"
                   >
                     {options.map((o) => <option key={o}>{o}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-sm font-medium block mb-2">Місто / область</label>
+                  <select
+                    value={state.location}
+                    onChange={(e) => setState({ ...state, location: e.target.value })}
+                    className="w-full h-12 px-4 rounded-xl bg-secondary border border-border focus:border-ember outline-none transition"
+                  >
+                    {locationOptions.map((loc) => <option key={loc}>{loc}</option>)}
                   </select>
                 </div>
                 <button

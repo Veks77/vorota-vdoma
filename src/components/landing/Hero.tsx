@@ -56,6 +56,10 @@ export function Hero() {
             </a>
           </div>
 
+          <p className="mt-4 text-xs sm:text-sm text-white/65">
+            Передзвонимо протягом 15 хвилин • Знижка 15% на автоматику Came / Nice
+          </p>
+
           <div className="mt-14 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
             {[
               { icon: Award, t: "15+", s: "років досвіду" },
