@@ -7,6 +7,7 @@ import {
   Fence,
   Building2,
   Sun,
+  Wrench,
   ArrowUpRight,
 } from "lucide-react";
 
@@ -16,6 +17,7 @@ const services = [
   { icon: Grid3x3, title: "Захисні решітки", desc: "Стильні рішення для квартир, магазинів та офісів." },
   { icon: ParkingSquare, title: "Шлагбауми", desc: "Контроль в’їзду для бізнесу, ЖК та паркінгів." },
   { icon: Cpu, title: "Автоматика", desc: "Came, Nice, FAAC, Bft — встановлення та обслуговування." },
+  { icon: Wrench, title: "Ремонт та сервіс", desc: "Ремонт воріт, ролет та автоматики будь-якої складності. Діагностика та заміна деталей." },
   { icon: Fence, title: "Огорожі", desc: "Сучасні паркани з металу, ламелей та алюмінію." },
   { icon: Building2, title: "Алюмінієві конструкції", desc: "Вітражі, перегородки, вхідні групи преміум класу." },
   { icon: Sun, title: "Сонцезахисні системи", desc: "Маркізи, рулонні штори, зовнішні жалюзі." },
@@ -37,7 +39,7 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {services.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
