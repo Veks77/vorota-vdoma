@@ -31,7 +31,7 @@ export function Offer() {
 
               <ul className="mt-7 space-y-3 text-white/85">
                 {[
-                  { icon: Gift, t: "Безкоштовний виїзд та замір" },
+                  { icon: Gift, t: "Безкоштовний прорахунок" },
                   { icon: Percent, t: "Знижка −15% на автоматику Came / Nice" },
                   { icon: Zap, t: "Прискорений монтаж за 24 години" },
                 ].map(({ icon: Icon, t }) => (
