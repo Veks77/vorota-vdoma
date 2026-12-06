@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Plus, Phone, MapPin, Lock, LogOut, X, MessageSquareText, Send } from "lucide-react";
+import { Plus, Phone, MapPin, Lock, LogOut, X, MessageSquareText, Send, Trash2, Download } from "lucide-react";
 import type { Deal, DealNote, DealStage } from "@/lib/crm-api";
 
 export const Route = createFileRoute("/crm")({
@@ -29,8 +29,21 @@ const PRODUCT_TYPES = [
   "Інше",
 ];
 
-const SUPPLIERS = ["Alumix", "Gant", "Інше"];
-const AUTOMATION_BRANDS = ["Came", "Nice", "FAAC", "Bft", "Roger", "Без автоматики"];
+const DEAL_TYPES = ["Покупка", "Ремонт"];
+const SUPPLIERS = ["Alutech", "DoorHan", "Gant", "Інше"];
+const AUTOMATION_BRANDS = [
+  "Came",
+  "Nice",
+  "FAAC",
+  "BFT",
+  "Roger",
+  "Miller Technics",
+  "Steelon",
+  "Yougate",
+  "Alutech",
+  "DoorHan",
+  "Без автоматики",
+];
 
 function getScriptForProduct(productType: string, clientName: string): { title: string; steps: string[] } {
   const lower = productType.toLowerCase();
@@ -82,7 +95,8 @@ function CrmPage() {
     phone: "",
     location: "м. Кременчук",
     product_type: PRODUCT_TYPES[0],
-    supplier: "Alumix",
+    deal_type: "Покупка",
+    supplier: "Alutech",
     automation_brand: "Came",
     budget: "",
   });
@@ -165,6 +179,21 @@ function CrmPage() {
     }
   }
 
+  async function deleteDeal(dealId: number) {
+    if (!authToken) return;
+    if (!window.confirm("Видалити цю угоду назавжди?")) return;
+    const res = await fetch(`/api/crm/deals/${dealId}`, {
+      method: "DELETE",
+      headers: { "x-crm-password": authToken },
+    });
+    if (res.ok) {
+      setDeals((prev) => prev.filter((d) => d.id !== dealId));
+      if (selectedDeal?.id === dealId) {
+        setSelectedDeal(null);
+      }
+    }
+  }
+
   async function addNote(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedDeal || !authToken || !newNote.trim()) return;
@@ -213,6 +242,58 @@ function CrmPage() {
     }
   }
 
+  function exportToExcel() {
+    const stageLabels = Object.fromEntries(STAGES.map((s) => [s.id, s.label]));
+    const headers = [
+      "ID",
+      "Ім'я клієнта",
+      "Телефон",
+      "Локація",
+      "Адреса",
+      "Тип конструкції",
+      "Тип звернення",
+      "Бренд",
+      "Автоматика",
+      "Розміри",
+      "Джерело",
+      "Бюджет (грн)",
+      "Етап",
+      "Дата створення",
+    ];
+    const escapeCsv = (val: unknown) => {
+      const str = String(val ?? "").replace(/"/g, '""');
+      return `"${str}"`;
+    };
+    const rows = deals.map((d) =>
+      [
+        d.id,
+        d.client_name,
+        `="${String(d.phone ?? "").replace(/"/g, '""')}"`,
+        d.location,
+        d.address,
+        d.product_type,
+        d.deal_type || "Покупка",
+        d.supplier,
+        d.automation_brand,
+        d.dimensions,
+        d.source,
+        d.budget || 0,
+        stageLabels[d.stage] ?? d.stage,
+        new Date(d.created_at).toLocaleString("uk-UA"),
+      ]
+        .map(escapeCsv)
+        .join(";"),
+    );
+    const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(";"), ...rows].join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `vorota-clients-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   if (!authToken) {
     return (
       <div className="min-h-screen bg-graphite text-white flex items-center justify-center p-4">
@@ -258,6 +339,13 @@ function CrmPage() {
         </div>
         <div className="flex items-center gap-3">
           <button
+            onClick={exportToExcel}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm"
+            title="Завантажити всіх клієнтів для Excel"
+          >
+            <Download className="size-4" /> Експорт в Excel
+          </button>
+          <button
             onClick={() => setShowNewModal(true)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl gradient-ember text-graphite font-semibold text-sm"
           >
@@ -301,7 +389,14 @@ function CrmPage() {
                         onClick={() => openDeal(deal)}
                         className="w-full text-left bg-slate-900/90 hover:bg-slate-800 border border-white/10 rounded-xl p-3.5 transition space-y-2"
                       >
-                        <div className="font-semibold text-sm text-white">{deal.client_name}</div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="font-semibold text-sm text-white">{deal.client_name}</div>
+                          {deal.deal_type === "Ремонт" && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-medium">
+                              Ремонт
+                            </span>
+                          )}
+                        </div>
                         <div className="text-xs text-ember font-medium">{deal.product_type}</div>
                         <div className="flex items-center gap-1.5 text-xs text-white/60">
                           <Phone className="size-3" /> {deal.phone}
@@ -336,12 +431,21 @@ function CrmPage() {
                   {selectedDeal.phone} • {selectedDeal.source}
                 </p>
               </div>
-              <button
-                onClick={() => setSelectedDeal(null)}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10"
-              >
-                <X className="size-5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => deleteDeal(selectedDeal.id)}
+                  className="p-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400"
+                  title="Видалити угоду"
+                >
+                  <Trash2 className="size-5" />
+                </button>
+                <button
+                  onClick={() => setSelectedDeal(null)}
+                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
             </div>
 
             {/* Встроенный скрипт разговора */}
@@ -393,7 +497,21 @@ function CrmPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs text-white/50 block mb-1">Постачальник</label>
+                <label className="text-xs text-white/50 block mb-1">Тип звернення</label>
+                <select
+                  value={selectedDeal.deal_type || "Покупка"}
+                  onChange={(e) => updateDeal(selectedDeal.id, { deal_type: e.target.value })}
+                  className="w-full h-10 px-3 rounded-xl bg-white/5 border border-white/15"
+                >
+                  {DEAL_TYPES.map((dt) => (
+                    <option key={dt} value={dt} className="bg-slate-900">
+                      {dt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-xs text-white/50 block mb-1">Бренд</label>
                 <select
                   value={selectedDeal.supplier || "Інше"}
                   onChange={(e) => updateDeal(selectedDeal.id, { supplier: e.target.value })}
@@ -521,6 +639,15 @@ function CrmPage() {
             >
               {PRODUCT_TYPES.map((p) => (
                 <option key={p} value={p} className="bg-slate-900">{p}</option>
+              ))}
+            </select>
+            <select
+              value={newDealForm.deal_type}
+              onChange={(e) => setNewDealForm({ ...newDealForm, deal_type: e.target.value })}
+              className="w-full h-10 px-3 rounded-xl bg-white/5 border border-white/15 text-sm"
+            >
+              {DEAL_TYPES.map((dt) => (
+                <option key={dt} value={dt} className="bg-slate-900">{dt}</option>
               ))}
             </select>
             <select

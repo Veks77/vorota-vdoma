@@ -15,6 +15,7 @@ export interface Deal {
   location: string;
   address: string;
   product_type: string;
+  deal_type: string;
   supplier: string;
   automation_brand: string;
   dimensions: string;
@@ -60,6 +61,7 @@ const memoryDeals: Deal[] = [
     location: "м. Кременчук",
     address: "вул. Київська, 45",
     product_type: "Автоматичні ворота",
+    deal_type: "Покупка",
     supplier: "Alumix",
     automation_brand: "Came",
     dimensions: "4000 x 2000",
@@ -76,6 +78,7 @@ const memoryDeals: Deal[] = [
     location: "Полтавська область",
     address: "м. Горішні Плавні",
     product_type: "Шлагбауми",
+    deal_type: "Покупка",
     supplier: "Gant",
     automation_brand: "Nice",
     dimensions: "4.5 м стріла",
@@ -159,6 +162,7 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
     const client_name = String(body.name ?? body.client_name ?? "").trim();
     const phone = String(body.phone ?? "").trim();
     const product_type = String(body.interest ?? body.product_type ?? "Автоматичні ворота").trim();
+    const deal_type = product_type.toLowerCase().includes("ремонт") ? "Ремонт" : "Покупка";
     const location = String(body.location ?? "м. Кременчук").trim();
 
     if (!client_name || !phone) {
@@ -167,10 +171,10 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
 
     if (env.DB) {
       const res = await env.DB.prepare(
-        `INSERT INTO deals (client_name, phone, location, product_type, source, stage)
-         VALUES (?, ?, ?, ?, 'Лендінг', 'new')`,
+        `INSERT INTO deals (client_name, phone, location, product_type, deal_type, source, stage)
+         VALUES (?, ?, ?, ?, ?, 'Лендінг', 'new')`,
       )
-        .bind(client_name, phone, location, product_type)
+        .bind(client_name, phone, location, product_type, deal_type)
         .run();
 
       await notifyTelegram(env, { client_name, phone, location, product_type });
@@ -185,6 +189,7 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
       location,
       address: "",
       product_type,
+      deal_type,
       supplier: "Інше",
       automation_brand: "",
       dimensions: "",
@@ -236,6 +241,7 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
       const location = String(body.location ?? "м. Кременчук");
       const address = String(body.address ?? "");
       const product_type = String(body.product_type ?? "Автоматичні ворота");
+      const deal_type = String(body.deal_type ?? "Покупка");
       const supplier = String(body.supplier ?? "Інше");
       const automation_brand = String(body.automation_brand ?? "");
       const dimensions = String(body.dimensions ?? "");
@@ -245,10 +251,10 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
 
       if (env.DB) {
         const res = await env.DB.prepare(
-          `INSERT INTO deals (client_name, phone, location, address, product_type, supplier, automation_brand, dimensions, source, budget, stage)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO deals (client_name, phone, location, address, product_type, deal_type, supplier, automation_brand, dimensions, source, budget, stage)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
-          .bind(client_name, phone, location, address, product_type, supplier, automation_brand, dimensions, source, budget, stage)
+          .bind(client_name, phone, location, address, product_type, deal_type, supplier, automation_brand, dimensions, source, budget, stage)
           .run();
         const created = await env.DB.prepare("SELECT * FROM deals WHERE id = ?")
           .bind(res.meta?.last_row_id)
@@ -322,6 +328,17 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
     }
 
     const dealMatch = pathname.match(/^\/api\/crm\/deals\/(\d+)$/);
+    if (dealMatch && request.method === "DELETE") {
+      const dealId = Number(dealMatch[1]);
+      if (env.DB) {
+        await env.DB.prepare("DELETE FROM deals WHERE id = ?").bind(dealId).run();
+        return json({ ok: true });
+      }
+      const idx = memoryDeals.findIndex((d) => d.id === dealId);
+      if (idx !== -1) memoryDeals.splice(idx, 1);
+      return json({ ok: true });
+    }
+
     if (dealMatch && request.method === "PATCH") {
       const dealId = Number(dealMatch[1]);
       const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
@@ -331,6 +348,7 @@ export async function handleCrmApi(request: Request, env: CrmEnv): Promise<Respo
         "location",
         "address",
         "product_type",
+        "deal_type",
         "supplier",
         "automation_brand",
         "dimensions",
