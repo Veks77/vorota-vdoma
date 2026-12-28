@@ -64,6 +64,11 @@ export function ContactForm() {
 
       if (!response.ok) throw new Error("Formspree request failed");
 
+      const win = window as unknown as { fbq?: (...args: unknown[]) => void };
+      if (typeof win.fbq === "function") {
+        win.fbq("track", "Lead");
+      }
+
       setStatus("success");
       setState({ name: "", phone: "", interest: options[0], location: locationOptions[0] });
     } catch {
